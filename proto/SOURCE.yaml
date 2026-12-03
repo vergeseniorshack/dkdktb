@@ -1,0 +1,32 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+upstream: github.com/oku-trade/account
+commit: 69e63d224dfde4dcc022c43322cc9f2055e69ead
+protovalidate_version: https://github.com/bufbuild/protovalidate.git v1.0.0
+# Trimmed subset of upstream at the commit above: only CLI-used service RPCs
+# and their transitive message dependencies are retained. Wire field numbers,
+# package names and service names are unchanged.
+files:
+  - gfxcafe/oku/account/v1/validate.proto
+  - gfxcafe/oku/account/v1/auth.proto
+  - gfxcafe/oku/account/v1/common.proto
+  - gfxcafe/oku/account/v1/orderhistory.proto
+  - gfxcafe/oku/account/v2/validate.proto
+  # GetTwapHistory and PerpTwap are trimmed from this later revision.
+  - path: gfxcafe/oku/account/v2/perps.proto
+    commit: b626b8ec5c872fdc22101be3a7408b9faeac2904
+  - gfxcafe/oku/account/v2/orders.proto
+  - gfxcafe/oku/account/v2/simpleswap.proto
+  - gfxcafe/oku/account/v2/bridge.proto
+  - gfxcafe/oku/account/v2/token.proto
+  - gfxcafe/oku/account/v2/onchain.proto
+  - gfxcafe/oku/account/v2/portfolio.proto
+  # LendingService (Euler build/read RPCs and loop RPCs) is vendored from a
+  # later upstream commit because the loop protocol/route fields postdate the
+  # commit above.
+  - path: gfxcafe/oku/account/v2/lending.proto
+    commit: 6df65e2b4e79e846579ddfef8fb6d06aefb6b2dc
+  # MerklService: only GetUserRewards and its messages (Merkl reward claims);
+  # campaign RPCs and Chain.explorers are trimmed.
+  - path: gfxcafe/oku/account/v2/merkl.proto
+    commit: a01ef23980a07d579e59bc5a28d3145ceecad5f9
+  - buf/validate/validate.proto

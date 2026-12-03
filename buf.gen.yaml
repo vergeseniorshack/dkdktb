@@ -1,0 +1,17 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+version: v2
+clean: true
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/oku-trade/oku-cli/pkg/gen
+inputs:
+  - directory: proto
+plugins:
+  - local: ["go", "run", "google.golang.org/protobuf/cmd/protoc-gen-go"]
+    out: pkg/gen
+    opt: [paths=source_relative]
+  - local: ["go", "run", "connectrpc.com/connect/v2/cmd/protoc-gen-connect-go"]
+    out: pkg/gen
+    opt: [paths=source_relative]
